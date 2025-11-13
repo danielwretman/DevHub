@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Create Case" icon-name="utility:case" class="slds-p-around_medium slds-m-bottom_small">
+        <div>
+            <lightning-input type="text" label="Enter Subject" onchange={subjectChangeHandler}></lightning-input>
+            
+            <div class="slds-form-element slds-m-bottom_small">
+                <label class="slds-form-element__label" for="desc">Enter Description</label>
+                <div class="slds-form-element__control">
+                    <textarea
+                        id="desc"
+                        class="slds-textarea"
+                        rows="5"
+                        onchange={descriptionChangeHandler}>
+                    </textarea>
+                </div>
+            </div>
+            <lightning-combobox name="Priority" label="Select Priority" options={priorityOptions} onchange={priorityChangeHandler}></lightning-combobox>
+            <lightning-combobox name="Status" label="Select Status" options={statusOptions} onchange={statusChangeHandler}></lightning-combobox>
+            <lightning-combobox name="Type" label="Select Type" options={typeOptions} onchange={typeChangeHandler} class="slds-m-bottom_large"></lightning-combobox>
+            
+            <!-- Account Lookup -->
+            <lightning-input type="search" label="Account Name" onchange={accountNameChangeHandler} value={accountName} class="slds-m-bottom_small"></lightning-input>
+            <lightning-button label="Search Account" onclick={searchAccountHandler} class="slds-m-bottom_small"></lightning-button>
+            <template if:true={accountOptions}>
+                <ul class="slds-listbox slds-listbox_vertical">
+                    <template for:each={accountOptions} for:item="acc">
+                        <li key={acc.Id} onclick={selectAccountHandler} data-id={acc.Id} class="slds-listbox__item slds-p-around_x-small slds-theme_shade">{acc.Name}</li>
+                    </template>
+                </ul>
+            </template>    
+
+            <!-- Contact Lookup -->
+            <lightning-input type="search" label="Contact Name" onchange={contactNameChangeHandler} value={contactName} class="slds-m-bottom_small"></lightning-input>
+            <lightning-button  label="Search Contact"  onclick={searchContactHandler} class="slds-m-bottom_small"></lightning-button>
+            <template if:true={contactOptions}>
+                <ul class="slds-listbox slds-listbox_vertical">
+                    <template for:each={contactOptions} for:item="con">
+                        <li key={con.Id} onclick={selectContactHandler} data-id={con.Id} class="slds-listbox__item slds-p-around_x-small slds-theme_shade">
+                            {con.Name}
+                        </li>
+                    </template>
+                </ul>
+            </template> 
+
+            <!-- Centered Button -->
+            <div class="slds-align_absolute-center">
+                <lightning-button label="Create Case" onclick={createCaseHandler}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

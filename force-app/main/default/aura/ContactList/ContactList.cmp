@@ -1,0 +1,41 @@
+<!-- the apex controller is set up here, in this case AuraContactController -->
+<aura:component controller="AuraContactController" implements="flexipage:availableForAllPageTypes" access="global">
+    <!-- Attributes, attributes are kind of a variable defined in the xml, it is reached using the {!v.somethig} markup -->
+    <aura:attribute name="contacts" type="Contact[]"></aura:attribute>
+    <aura:attribute name="filteredContacts" type="Contact[]"></aura:attribute>
+    <aura:attribute name="filterText" type="String" default=""></aura:attribute>
+    <aura:attribute name="newContactName" type="String" default=""></aura:attribute>
+    <aura:attribute name="newContactEmail" type="String" default=""></aura:attribute>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="slds-box slds-theme_default"> <!-- standard slds classes are used to put CSS formatting on the component layout -->
+        <h2 class="slds-text-heading_medium slds-m-bottom_medium">Contact List (Aura Example)</h2>
+        
+        <!-- Filter Input lightning:input is an Aura component that provides a standardized, styled input field for forms in Salesforce Lightning (Aura) components -->
+         <!-- here we link the input to thee attribute named filterText and invoke a javascript handler to do something -->
+        <lightning:input label="Filter by Name" value="{!v.filterText}" onchange="{!c.handleFilterChange}" class="slds-m-bottom_small"/>
+        
+        <!-- Add New Contact -->
+         <!-- use lightning:input input fields to grab the text, link that to the repective attribute-->
+        <div class="slds-m-bottom_small">
+            <lightning:input label="Name" value="{!v.newContactName}" class="slds-m-right_small" />
+            <lightning:input label="Email" value="{!v.newContactEmail}" class="slds-m-right_small" />
+            <lightning:button label="Add" onclick="{!c.addContact}" variant="brand"/>
+        </div>
+        
+        <!-- Contact List -->
+         <!-- check it th4 attribute filteredContacts is empty, if so show text-->
+        <aura:if isTrue="{!empty(v.filteredContacts)}">
+            <p>No contacts found.</p>
+        <aura:set attribute="else">
+            <ul>
+                <aura:iteration items="{!v.filteredContacts}" var="contact">
+                    <li key="{!contact.Id}" class="slds-box slds-m-bottom_x-small">
+                        <b>{!contact.Name}</b> - {!contact.Email}
+                    </li>
+                </aura:iteration>
+            </ul>
+        </aura:set>
+        </aura:if>
+    </div>
+</aura:component>

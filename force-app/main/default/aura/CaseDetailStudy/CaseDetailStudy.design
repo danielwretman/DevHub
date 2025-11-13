@@ -1,0 +1,3 @@
+<design:component label="Case Detail Study" description="Study component for Case record pages">
+    <design:attribute name="recordId" label="Record Id" />
+</design:component>

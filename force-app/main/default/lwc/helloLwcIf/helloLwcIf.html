@@ -1,0 +1,38 @@
+<template>
+    <lightning-card>
+        <div class="slds-card__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center custom-header">
+            <div>
+                <lightning-icon icon-name="utility:truck" size="small" class="slds-m-right_small"></lightning-icon>
+                
+            </div>
+            <div class="slds-text-heading_small slds-text-allign_center" style="flex:1;">
+                If conditional rendering
+            </div>
+            <div style="width:24px;">
+            </div>
+
+        </div>
+        <div class="slds-p-around_medium">           
+            <lightning-button label="show details" onclick={showDetailsHandler} class="slds-m-bottom_small"></lightning-button>
+            <lightning-button label="show summary" onclick={showSummaryHandler} class="slds-m-bottom_small"></lightning-button>
+            <lightning-button label="hide all" onclick={hideAllHandler} class="slds-m-bottom_small"></lightning-button>
+        </div> 
+        <template lwc:if={showDetails}>
+            <div class="slds-box slds-theme_atert-texture slds-m-top_small">
+                <p><strong>Name:</strong> John Doe</p>
+                <p><strong>Email:</strong> john.doe@example.com</p>
+                <p><strong>Role:</strong> Developer</p>
+            </div>
+        </template>
+        <template lwc:elseif={showSummary}>
+            <div class="slds-box slds-theme_info slds-m-top_small">
+                <p><strong>Summary: </strong> John Doe is a developer.</p>
+            </div>               
+        </template>
+        <template lwc:else>
+            <div class="slds-box slds-theme_warning slds-m-top_small">
+                <p>No details or summary to show</p>
+            </div>
+        </template>
+    </lightning-card>
+</template>

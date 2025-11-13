@@ -1,0 +1,58 @@
+<template>
+    <!-- lightning-card: SLDS styled card with icon and title -->
+    <lightning-card title="Feed" icon-name="utility:feed">
+        <div class="slds-p-around_medium">
+            <!-- Rich text input for new post -->
+            <!-- value is bound to newPostBody, onchange triggers handleInputChange -->
+            <lightning-input-rich-text
+                label="Write a post"
+                value={newPostBody}
+                onchange={handleInputChange}
+                class="slds-m-bottom_small">
+            </lightning-input-rich-text>
+            <!-- Post button triggers handlePost, disabled while loading -->
+            <lightning-button
+                label="Post"
+                onclick={handlePost}
+                variant="brand"
+                disabled={loading}>
+            </lightning-button>
+            <!-- Spinner shown while loading feed or posting -->
+            <template if:true={loading}>
+                <lightning-spinner size="small"></lightning-spinner>
+            </template>
+            <!-- Feed List: Rendered if feedItems is not empty -->
+            <template if:true={feedItems}>
+                <ul class="slds-m-top_medium">
+                    <!-- for:each iterates over feedItems, for:item exposes each item -->
+                    <template for:each={feedItems} for:item="item">
+                        <li key={item.Id} class="slds-box slds-m-bottom_small">
+                            <div>
+                                <!-- Display post author and date -->
+                                <span class="slds-text-title_bold">{item.CreatedBy.Name}</span>
+                                <span class="slds-text-body_small slds-m-left_x-small">
+                                    <lightning-formatted-date-time
+                                        value={item.CreatedDate}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </span>
+                            </div>
+                            <!-- Display post body as rich text -->
+                            <div class="slds-m-top_x-small">
+                                <lightning-formatted-rich-text value={item.Body}></lightning-formatted-rich-text>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <!-- Message if feed is empty (uses isFeedEmpty getter) -->
+            <template if:true={isFeedEmpty}>
+                <p class="slds-m-top_medium">No posts yet.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,63 @@
+<template>
+    <!--
+      CaseDetailStudyLwc
+      Purpose: LWC study component demonstrating exam-relevant techniques:
+        - @api recordId injection on record pages
+        - wire(getRecord) and getFieldValue from lightning/uiRecordApi (LDS)
+        - wire to Apex cacheable method and refreshApex
+        - Imperative Apex call for DML, I.E use the imported apex controller and methods
+        - NavigationMixin for navigation, the navigationMixin is used to navigate to a record or page in a safe way
+        - ShowToastEvent for user feedback
+        - Child component composition and custom event handling
+    -->
+
+    <lightning-card title="Case Study (LWC)" icon-name="standard:case">
+        <div class="slds-p-around_small">
+            <!-- Header: display case summary using wire(getRecord) -->
+            <template if:true={caseRecord}>
+                <p class="slds-text-heading_small">Case: {caseNumber} — {subject}</p>
+                <p class="slds-text-body_small">Status: {status} • Priority: {priority}</p>
+            </template>
+            <template if:false={caseRecord}>
+                <div class="slds-text-color_weak">Place this component on a Case record page to receive recordId.</div>
+            </template>
+
+            <div class="slds-m-top_small">
+                <lightning-button variant="brand" label="Refresh Related Cases" onclick={handleRefreshRelated}></lightning-button>
+                <lightning-button label="Set Status: Working" onclick={handleSetWorking} class="slds-m-left_x-small"></lightning-button>
+                <lightning-button label="Open Record" onclick={handleOpenRecord} class="slds-m-left_x-small"></lightning-button>
+            </div>
+
+            <template if:true={loadingRelated}>
+                <div class="slds-m-top_small"><lightning-spinner alternative-text="Loading related cases" size="small"></lightning-spinner></div>
+            </template>
+
+            <template if:true={relatedCases}>
+                <ul class="slds-list_vertical slds-m-top_medium">
+                    <template for:each={relatedCases} for:item="rc">
+                        <li key={rc.Id} class="slds-item slds-p-around_x-small">
+                            <div class="slds-grid slds-grid_align-spread">
+                                <div>
+                                    <strong>{rc.CaseNumber}</strong> — {rc.Subject}
+                                    <div class="slds-text-body_small slds-text-color_weak">{rc.Status} • {rc.CreatedDate}</div>
+                                </div>
+                                <div>
+                                    <lightning-button variant="neutral" label="Open" data-id={rc.Id} onclick={handleOpenRelated}></lightning-button>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-top_medium">{errorMessage}</div>
+            </template>
+
+            <div class="slds-m-top_medium">
+                <!-- Child component demonstrating composition and custom events -->
+                <c-case-summary case-number={caseNumber} subject={subject} onopenrelated={handleChildOpen}></c-case-summary>
+            </div>
+        </div>
+    </lightning-card>
+</template>

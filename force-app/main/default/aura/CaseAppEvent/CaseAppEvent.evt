@@ -1,0 +1,5 @@
+<!-- APPLICATION event: broadcast across the app -->
+<aura:event type="APPLICATION">
+    <aura:attribute name="caseId" type="Id" />
+    <aura:attribute name="message" type="String" />
+</aura:event>

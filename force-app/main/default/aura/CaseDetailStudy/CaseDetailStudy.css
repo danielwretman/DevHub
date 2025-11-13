@@ -1,0 +1,8 @@
+.THIS .slds-item {
+    border-bottom: 1px solid #ecebea;
+}
+.THIS .slds-p-around_x-small {
+    padding: .25rem;
+}
+
+/* Keep CSS namespaced via .THIS to avoid global leakage — important in Aura/LDS contexts */

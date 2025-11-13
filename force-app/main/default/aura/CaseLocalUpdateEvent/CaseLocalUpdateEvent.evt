@@ -1,0 +1,4 @@
+<!-- COMPONENT event: intended for parent/child communication -->
+<aura:event type="COMPONENT">
+    <aura:attribute name="caseId" type="Id" />
+</aura:event>

@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Simple Interest Calculator">
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="12" padding="around-medium">
+                <lightning-input type="number" label="Enter Principal" onchange={principalChangeHandler}>
+                    
+                </lightning-input>
+                <lightning-input type="number" label="Enter No of Years" onchange={timeChangeHandler}>
+                    
+                </lightning-input>
+                <lightning-input type="number" label="Enter Rate or Interest" onchange={rateChangeHandler}>
+                    
+                </lightning-input>
+                <lightning-button label="Calculate SI" icon-position="center" onclick={calculateSIHandler}></lightning-button>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" padding="around-medium">
+                <lightning-formatted-text value={currentOutput}></lightning-formatted-text>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-card>
+</template>

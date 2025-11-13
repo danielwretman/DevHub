@@ -1,0 +1,96 @@
+<!--
+  CaseDetailStudy.cmp
+  Purpose: An Aura component to study common exam topics. It demonstrates:
+    - force:hasRecordId and usage on a Case record page
+    - Lightning Data Service via force:recordData for record CRUD
+    - Calling Apex (@AuraEnabled, cacheable) to fetch related data
+    - Firing and handling COMPONENT and APPLICATION events
+    - Showing toasts and navigation via standard Lightning events
+    - Separation of concerns with controller/helper/renderer files
+
+  Study tips (in-line comments):
+    - force:recordData (<force:recordData> är en Aura-komponent) performs client-side caching and enforces security (field-level and sharing) — prefer it for record CRUD (Create, Read, Update, Delete operations) when possible.
+    - Use @AuraEnabled(cacheable=true) on Apex read methods so the framework can cache results and improve performance.
+    - Use events to communicate between components (component events for parent/child, application events for cross-hierarchy).
+    - Use $A.getCallback when using setCallback inside asynchronous code in modern patterns.
+    - Keep UI logic in the controller and reusable logic in helper.
+-->
+<aura:component controller="CaseStudyController" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global">
+    <!-- Public attributes that can be configured in App Builder -->
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="relatedCases" type="List" />
+    <aura:attribute name="isLoading" type="Boolean" default="false" />
+    <aura:attribute name="errorMessage" type="String" />
+
+    <!-- Register that this component will fire both a component and an application event -->
+    <!-- Component event: CaseLocalUpdateEvent (bubbled to parent) -->
+    <!-- Application event: CaseAppEvent (global) -->
+
+    <!-- Use Lightning Data Service to load the Case record into the component -->
+    <!-- targetFields provides a simple map with field values; targetRecord stores full sObject -->
+    <force:recordData aura:id="caseRecord" 
+                      recordId="{!v.recordId}"
+                      targetFields="{!v.caseFields}"
+                      targetRecord="{!v.fullCase}"
+                      fields="Id,CaseNumber,Subject,Status,Priority,AccountId"
+                      mode="VIEW" />
+
+    <lightning:card title="Case - Study Component" iconName="standard:case">
+        <aura:set attribute="footer"> <!-- definierar tt området footer i lightning:card ska uppdateras enligt nedan -->
+            <div class="slds-text-body_small slds-text-color_weak">Study component demonstrating Aura features</div>
+        </aura:set>
+
+        <div class="slds-p-around_small">
+            <aura:if isTrue="{!v.recordId}">
+                <!-- Show a small summary using record fields (via force:recordData targetFields) -->
+                <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
+                    <div class="slds-col slds-size_1-of-1">
+                        <p class="slds-text-heading_small">Case: {!v.caseFields.CaseNumber} — {!v.caseFields.Subject}</p>
+                        <p class="slds-text-body_small">Status: {!v.caseFields.Status} • Priority: {!v.caseFields.Priority}</p>
+                    </div>
+                </div>
+
+                <div class="slds-m-top_small">
+                    <!-- Buttons demonstrating navigation, save via LDS (Lightning Data Service), and refreshing -->
+                    <lightning:button variant="brand" label="Refresh Related Cases" onclick="{!c.handleRefreshRelated}" />
+                    <lightning:button label="Set Status: Working" onclick="{!c.handleSetWorking}" class="slds-m-left_x-small" />
+                    <lightning:button label="Open Record" onclick="{!c.handleOpenRecord}" class="slds-m-left_x-small" />
+                </div>
+
+                <!-- Show loading state -->
+                <aura:if isTrue="{!v.isLoading}">
+                    <div class="slds-m-top_small">
+                        <lightning:spinner alternativeText="Loading" size="small" />
+                    </div>
+                </aura:if>
+
+                <!-- Related cases list populated from Apex -->
+                <aura:if isTrue="{!not(empty(v.relatedCases))}">
+                    <ul class="slds-list_vertical slds-m-top_medium">
+                        <aura:iteration items="{!v.relatedCases}" var="rc">
+                            <li class="slds-item slds-p-around_x-small" key="{!rc.Id}">
+                                <div class="slds-grid slds-grid_align-spread">
+                                    <div>
+                                        <strong>{!rc.CaseNumber}</strong> — {!rc.Subject}
+                                        <div class="slds-text-body_small slds-text-color_weak">{!rc.Status} • {!rc.CreatedDate}</div>
+                                    </div>
+                                    <div>
+                                        <lightning:button variant="neutral" label="Open" onclick="{!c.handleOpenRelated}" value="{!rc.Id}" />
+                                    </div>
+                                </div>
+                            </li>
+                        </aura:iteration>
+                    </ul>
+                </aura:if>
+
+                <aura:if isTrue="{!v.errorMessage}">
+                    <div class="slds-text-color_error slds-m-top_medium">{!v.errorMessage}</div>
+                </aura:if>
+
+            <aura:set attribute="else">
+                <div class="slds-text-body_regular slds-text-color_weak">Place this component on a Case record page so it receives the recordId.</div>
+            </aura:set>
+            </aura:if>
+        </div>
+    </lightning:card>
+</aura:component>

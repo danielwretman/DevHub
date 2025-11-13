@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Feed Text Posts" icon-name="standard:feed_item">
+        <div class="slds-p-around_medium">
+            <template if:true={hasParentId}>
+                <lightning-textarea label="Write a post" value={newBody} onchange={handleBodyChange} placeholder="Share something..."></lightning-textarea>
+                <div class="slds-m-top_small">
+                    <lightning-button variant="brand" label="Post" onclick={handlePost} disabled={disablePostButton}></lightning-button>
+                    <template if:true={isPosting}>
+                        <lightning-spinner alternative-text="Posting" size="small"></lightning-spinner>
+                    </template>
+                </div>
+
+                <template if:true={loading}>
+                    <div class="slds-m-top_medium">
+                        <lightning-spinner alternative-text="Loading posts" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <template if:true={posts}>
+                    <ul class="slds-list_vertical slds-m-top_medium">
+                        <template for:each={posts} for:item="post">
+                            <li key={post.id} class="slds-p-vertical_x-small">
+                                <div class="slds-text-heading_small">{post.createdByName}</div>
+                                <div class="slds-text-body_regular slds-m-top_x-small">{post.body}</div>
+                                <div class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">{post.createdDate}</div>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template if:true={error}>
+                    <div class="slds-text-color_error slds-m-top_medium">{error}</div>
+                </template>
+            </template>
+
+            <template if:false={hasParentId}>
+                <div class="slds-text-body_regular slds-text-color_weak">No parent record provided. Set the component's recordId or supply parent-id when used in a page.</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

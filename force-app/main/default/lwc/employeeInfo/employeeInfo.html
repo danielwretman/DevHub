@@ -1,0 +1,24 @@
+<template>
+    <template if:true={show}>
+        <lightning-card title="Employee Information">
+            <div class="slds-m-around_medium">
+                <lightning-input label="Enter Name" value={name} onchange={nameHandler}></lightning-input>
+                <lightning-input label="Enter Age" type="number" value={age} onchange={ageHandler}></lightning-input>
+                <lightning-input label="Enter Salary" type="number" value={salary} onchange={salaryHandler}></lightning-input>
+                <div class="slds-m-top_small">
+                    <lightning-button variant="brand" label="Save" onclick={saveButtonHandler}></lightning-button>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+
+    <template if:false={show}>
+        <lightning-card title="Employee Details">
+            <div class="slds-m-around_medium">
+                <p>Employee Name: {name}</p>
+                <p>Employee Age: {age}</p>
+                <p>Employee Salary: {salary}</p>
+            </div>
+        </lightning-card>
+    </template>
+</template>

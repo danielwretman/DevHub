@@ -1,0 +1,11 @@
+{
+  "packageDirectories": [
+    { "path": "force-app", "default": true },
+    { "path" : "unpackaged" }, 
+    { "path" : "utils" } 
+  ],
+  "name": "Daniels dev org",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "64.0"
+}
